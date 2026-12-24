@@ -4,6 +4,7 @@ import { World } from './world.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), DEBUG = new URLSearchParams(location.search).has('debug');
+const Q = new URLSearchParams(location.search); if (Q.has('phone')) { const u = new URL(location); u.searchParams.delete('phone'); document.body.innerHTML = `<iframe src="${u}" style="width:${Q.get('phone') || 390}px;height:844px;border:0;display:block;margin:auto"></iframe>`; document.body.style.background = '#888'; throw new Error('phone preview'); }
 let panel; const say = (m) => { if (!DEBUG) return; if (!panel) { panel = document.body.appendChild(document.createElement('pre')); panel.style.cssText = 'position:fixed;right:0;bottom:0;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:4px;margin:0;max-width:60vw;white-space:pre-wrap'; $$('main,dialog,footer,#sign').forEach((e) => e.setAttribute('aria-hidden', 'true')); } panel.textContent = m; };
 if (DEBUG) { say('start'); addEventListener('error', (e) => say('ERR ' + e.message + ' ' + e.filename + ':' + e.lineno)); addEventListener('unhandledrejection', (e) => say('REJ ' + (e.reason?.stack || e.reason))); }
 
