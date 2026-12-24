@@ -3,7 +3,9 @@ import { World } from './world.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), DEBUG = new URLSearchParams(location.search).has('debug');
+let panel; const say = (m) => { if (!DEBUG) return; if (!panel) { panel = document.body.appendChild(document.createElement('pre')); panel.style.cssText = 'position:fixed;right:0;bottom:0;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:4px;margin:0;max-width:60vw;white-space:pre-wrap'; $$('main,dialog,footer,#sign').forEach((e) => e.setAttribute('aria-hidden', 'true')); } panel.textContent = m; };
+if (DEBUG) { say('start'); addEventListener('error', (e) => say('ERR ' + e.message + ' ' + e.filename + ':' + e.lineno)); addEventListener('unhandledrejection', (e) => say('REJ ' + (e.reason?.stack || e.reason))); }
 
 /* ---------- things that work without any animation ---------- */
 const sections = $$('main > section'), chapters = $$('.ch');
@@ -52,7 +54,7 @@ function measure() {
 /* ---------- animated version ---------- */
 function start() {
   let world; const canvas = $('#world');
-  try { world = new World(canvas, { small: small() }); } catch (e) { root.classList.remove('anim'); return; }
+  try { world = new World(canvas, { small: small() }); } catch (e) { say('no WebGL: ' + e.message); root.classList.remove('anim'); return; }
   root.classList.add('anim');
   canvas.addEventListener('webglcontextlost', () => { root.classList.remove('anim'); measure(); });
   const kas = $('#kasumi'), N = 9, bands = Array.from({ length: N }, (_, i) => { const d = document.createElement('div'); d.style.top = `${i * 11.1 - 2}%`; kas.append(d); return { d, s: i % 2 ? 1 : -1, o: ((i * 5) % N) / N }; });
@@ -84,7 +86,6 @@ function start() {
     bands.forEach((b) => { const i = ease(clamp((k + 0.82 - b.o * 0.3) / 0.46)), o = ease(clamp((k - 0.46 - b.o * 0.26) / 0.5)); b.d.style.transform = `translate3d(${((1 - i) * b.s - o * b.s) * 175}vw,0,0)`; });
     const v = clamp((k + 0.22) / 0.2) * (1 - clamp((k - 0.5) / 0.14)); s.title.firstElementChild.style.setProperty('--in', v.toFixed(3)); s.title.classList.toggle('hit', k > 0.12);
   }
-  const debug = new URLSearchParams(location.search).has('debug') ? document.body.appendChild(Object.assign(document.createElement('pre'), { style: 'position:fixed;right:0;bottom:0;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:4px;margin:0' })) : null;
 
   function frame(now) {
     requestAnimationFrame(frame); const dt = Math.min(0.05, (now - last) / 1000), raw = now - last; last = now; const y = scrollY;
@@ -97,13 +98,14 @@ function start() {
     if (!world.render(s.id, ts, dt, small() ? 0 : sd, lf)) return;
     // keep it smooth on slower machines
     if (raw < 200 && ++frames > 20) { slow = slow * 0.95 + raw * 0.05; if (frames > 70 && slow > 26 && q > 0.7) { q = Math.max(0.7, q * 0.8); frames = 21; slow = 16; world.size(W, H, q); } else if (frames > 70 && slow > 30 && world.sun.castShadow) { world.sun.castShadow = false; frames = 21; slow = 16; } }
-    if (debug) debug.textContent = `${s.id} t=${ts.toFixed(2)} ${slow.toFixed(0)}ms q=${q.toFixed(2)} calls=${world.r.info.render.calls} tris=${world.r.info.render.triangles} ${W}x${H}`;
+    if (DEBUG) say(`${s.id} t=${ts.toFixed(2)} ${slow.toFixed(0)}ms q=${q.toFixed(2)} calls=${world.r.info.render.calls} tris=${world.r.info.render.triangles} ${W}x${H}`);
   }
   world.ensure('hero').then(() => { root.classList.add('ready'); warm = 1; preload(); });
   const jump = () => { const at = new URLSearchParams(location.search).get('at'); if (at) { const [id, v] = at.split(':'), s = story.find((c) => c.id === id); if (s) { const S = s.S, w = +v; let i = 0; while (i < S.length - 2 && w > S[i + 1][1]) i++; scrollTo({ top: v === undefined ? s.tTop + vh * 0.2 : v[0] === 'y' ? s.tTop + vh * +v.slice(1) : lerp(S[i][0], S[i + 1]?.[0] ?? S[i][0], clamp((w - S[i][1]) / ((S[i + 1]?.[1] ?? 1) - S[i][1] || 1))), behavior: 'instant' }); } else if (id === 'route') scrollTo(0, mapTop + (mapH - vh) * +(v || 0)); } else if (location.hash.length > 1) go(location.hash.slice(1), false); };
   requestAnimationFrame(() => { measure(); jump(); requestAnimationFrame(frame); });
 }
 
+say(`calm=${calm.matches} gl2=${!!window.WebGL2RenderingContext}`);
 if (calm.matches || !window.WebGL2RenderingContext) still(); else start();
 if (!root.classList.contains('anim')) still();
 function still() {
