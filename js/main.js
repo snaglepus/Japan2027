@@ -14,7 +14,7 @@ $('.close', dialog).addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 const go = (id, push = true) => {
   const el = document.getElementById(id); if (!el) return;
-  const y = el.getBoundingClientRect().top + scrollY + (root.classList.contains('anim') && el.classList.contains('ch') ? innerHeight * 0.12 : 0);
+  const y = el.getBoundingClientRect().top + scrollY + (root.classList.contains('anim') && el.classList.contains('ch') ? innerHeight * 0.2 : 0);
   scrollTo({ top: id === 'top' ? 0 : y, behavior: 'instant' }); if (push) history.replaceState(null, '', '#' + id);
   const h = $('h1,h2', el); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
 };
