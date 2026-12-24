@@ -52,7 +52,7 @@ function measure() {
   story = [$('#top'), ...chapters].map((el) => {
     const r = el.getBoundingClientRect(), S = [];
     if (el.id === 'top') S.push([0, 0, 0]);
-    for (const c of $$('[data-cam]', el)) { const q = c.getBoundingClientRect(), card = c.classList.contains('card'); let at = q.top + y + q.height / 2 - vh / 2; if (S.length && at <= S.at(-1)[0]) at = S.at(-1)[0] + 1; S.push([at, +c.dataset.cam, card ? (c.classList.contains('l') ? 1 : -1) : 0]); }
+    for (const c of $$('[data-cam]', el)) { const q = c.getBoundingClientRect(), card = c.classList.contains('card'); let at = q.top + y + q.height / 2 - vh * (card && small() ? 0.62 : 0.5); if (S.length && at <= S.at(-1)[0]) at = S.at(-1)[0] + 1; S.push([at, +c.dataset.cam, card ? (c.classList.contains('l') ? 1 : -1) : 0]); }
     const title = $('.title', el); return { el, id: el.id === 'top' ? 'hero' : el.id, top: r.top + y, end: r.bottom + y, S, title, tTop: title ? title.getBoundingClientRect().top + y : 0 };
   });
   const m = $('#route').getBoundingClientRect(); mapTop = m.top + y; mapH = m.height;

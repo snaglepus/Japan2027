@@ -153,12 +153,12 @@ symbol text{font-family:var(--big);font-size:15.5px}
   #sign .adj{padding:9px 12px 0}#sign .adj span:first-child{display:none}
   dialog{margin:10px auto}
   .hero{padding:84px 14px 16px;grid-template:auto 1fr auto auto auto/1fr;gap:0}
-  h1{grid-area:1/1;font-size:25.5vw;white-space:normal}h1 span{display:block}.tate{grid-area:2/1;justify-self:end;font-size:30px;margin-top:-23vw}
+  h1{grid-area:1/1;font-size:24vw;white-space:normal}h1 span{display:block}.tate{grid-area:2/1;justify-self:end;font-size:29px;margin-top:10px}
   .hero .sub{grid-area:3/1;max-width:none;padding:13px 15px}.people{grid-area:4/1;margin-top:8px;justify-content:space-between;padding:8px 8px 6px}.people li{width:auto;flex:1}.koke{width:29px;height:46px}.cue{grid-column:1;margin-top:10px}
   .stage{grid-template:auto auto auto/1fr;width:calc(100% - 28px);padding:78px 0 14px;gap:6px;align-content:start}
-  .head{grid-area:1/1}.head h2{font-size:27px}.head p{display:none}.map{grid-area:2/1}.legs{grid-area:3/1;align-self:start}
-  .map svg{max-height:42svh}.stops text{font-size:36px;stroke-width:9px}.stops .ro{font-size:27px}.fuji{font-size:27px}.stops circle{r:14px}.leg{stroke-width:11}
-  .legs a{grid-template-columns:5.4em 1fr auto;padding:0 8px;min-height:44px;align-items:center}.legs .d{grid-area:1/1;font-size:14px}.legs b{grid-area:1/2;font-size:16.5px}.legs b span{display:none}.legs .moons{grid-area:1/3;gap:3px}.moons i{width:9px;height:9px}.legs .s{display:none}.legs .s.open{display:block;grid-area:1/2;justify-self:end;font-size:13px;padding:0 6px;margin-right:4px}
+  .head{grid-area:1/1}.head h2{font-size:27px}.head p{display:none}.map{grid-area:2/1;margin:6px -14px 4px;border-block:3px solid #fff}.legs{grid-area:3/1;align-self:start}
+  .map svg{max-height:42svh;overflow:hidden}.legs{border-top:0}.stops text{font-size:36px;stroke-width:9px}.stops .ro{font-size:27px}.fuji{font-size:27px}.stops circle{r:14px}.leg{stroke-width:11}
+  .legs a{grid-template-columns:5.4em 1fr auto;padding:0 8px;min-height:clamp(40px,5.7svh,50px);align-items:center}.legs .d{grid-area:1/1;font-size:14px}.legs b{grid-area:1/2;font-size:16.5px}.legs b span{display:none}.legs .moons{grid-area:1/3;gap:3px}.moons i{width:9px;height:9px}.legs .s{display:none}.legs .s.open{display:block;grid-area:1/2;justify-self:end;font-size:13px;padding:0 6px;margin-right:4px}
   .pin{padding:96px 18px 30px;grid-template-columns:1fr auto;gap:10px}
   .kanji{font-size:min(23svh,37vw);grid-area:1/2;align-self:start}#okuhida .kanji,#drive .kanji,#shinkansen .kanji{font-size:min(17.5svh,32vw)}
   .intro{grid-area:1/1/2/3;padding-bottom:0}.intro h2{font-size:clamp(40px,13.4vw,76px)}.intro p:last-child{max-width:19em;font-size:18px}.stamp{right:auto;left:18px;bottom:auto;top:92px;width:118px}
