@@ -28,7 +28,7 @@ export default {
       p.at(mtx(10.4, 0, 1), () => { p.box(0, 3.4, 0, 6, 3, 6, '#f6f3ea'); p.box(0, 3.4, 0, 6.1, 1.7, 6.1, '#22242e'); roof(p, 0, 6.3, 0, 8.4, 8.4, 2, { ridge: 2.4, lift: 0.6, colour: '#39404f', under: '#f0ece2', snow: 0.5 }); });
       p.at(mtx(0, 0.35, 15.5, 0), () => { for (let i = 0; i <= 12; i++) { const u = i / 12 * 2 - 1; p.box(0, 0.9 - u * u * 0.9, u * 4.4, 2.2, 0.2, 0.76, '#d63d28'); if (i % 2 === 0) for (const s of [-1, 1]) p.box(s * 1.05, 1 - u * u * 0.9, u * 4.4, 0.16, 1, 0.16, '#d63d28'); } });
     })));
-    g.add(paper((p) => { kasumi(p, -40, 26, -160, 34, '#ffffff', 5); kasumi(p, 46, 38, -230, 40, '#ffffff', 8); kasumi(p, -50, 54, -300, 46, '#fdf3e4', 12); }));
+    g.add(paper((p) => { kasumi(p, 46, 38, -230, 40, '#ffffff', 8); kasumi(p, -50, 54, -300, 46, '#fdf3e4', 12); }));
     const car = new T.Group(), a = new Paper(), b = new Paper(); van(a, b); car.add(a.mesh(), b.mesh(M.glow)); g.add(car);
     const cam = new T.Vector3(), look = new T.Vector3(), fwd = new T.Vector3(), side = new T.Vector3();
     return { group: g, update(t, time) {
