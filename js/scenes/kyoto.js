@@ -5,10 +5,10 @@ const path = curve([[0, 0, 40], [2, 1.2, 28], [7, 3, 14], [6, 5.4, -2], [-2, 7.6
 const height = (x, z) => { let d = 1e9, y = 0; for (const p of PTS) { const q = (p.x - x) ** 2 + (p.z - z) ** 2; if (q < d) { d = q; y = p.y; } } d = Math.sqrt(d); const town = smooth(-34, -52, z); const hill = lerp(y - 0.12, y * 0.6 + 1 + fbm(x * 0.09, z * 0.09, 3) * 5, smooth(2.4, 12, d)); return hill * (1 - town) + smooth(-125, -190, z) * 44 * (0.55 + 0.6 * ridge(x * 0.014 + 2, z * 0.02, 3)); };
 const PTS = path.getSpacedPoints(80);
 export default {
-  env: [[0, { top: '#d8583a', mid: '#f3a45f', hor: '#ffe6b5', band: '#9c2b22', fog: [30, 190], mist: [-2, 14, 0.4, 120], sun: '#ffd9a0', sunI: 3, dir: [-0.7, 0.55, 0.3], sky: '#ffe0bd', ground: '#a86a55', hemi: 1.7, lit: 0.2, snow: 0.12 }],
-    [0.45, { top: '#3fa0ad', mid: '#b9dcc9', hor: '#fdf0cf', band: '#1f6f84', fog: [70, 280], mist: [-2, 16, 0.6, 200], sun: '#fff0d2', sunI: 3, dir: [-0.5, 0.75, 0.45], sky: '#e3f1ea', ground: '#c2ad92', hemi: 1.8, lit: 0, snow: 0.35 }],
-    [0.68, { top: '#3b7fa6', mid: '#e8b98f', hor: '#ffd99a', band: '#23507d', fog: [70, 260], mist: [-2, 16, 0.55, 200], sun: '#ffbf80', sunI: 2.9, dir: [-0.85, 0.4, 0.35], sky: '#f2d6bd', ground: '#a9806c', hemi: 1.6, lit: 0.5, snow: 0.2 }],
-    [1, { top: '#1b2f63', mid: '#6a5b96', hor: '#f0a27c', band: '#101b42', fog: [40, 220], mist: [-2, 14, 0.4, 170], sun: '#c5b4ff', sunI: 1.4, dir: [-0.6, 0.7, 0.4], sky: '#8b7fc0', ground: '#7d5560', hemi: 1.4, lit: 1, snow: 0.35 }]],
+  env: [[0, { top: '#d8583a', mid: '#f3a45f', hor: '#ffe6b5', band: '#9c2b22', fog: [30, 190], mist: [-2, 14, 0.4, 120], sun: '#ffd9a0', sunI: 3, dir: [-0.7, 0.55, 0.3], sky: '#ffe0bd', ground: '#a86a55', hemi: 1.7, lit: 0.2, snow: 0.12, lamp: [6, 4.2, -62, 0] }],
+    [0.45, { top: '#3fa0ad', mid: '#b9dcc9', hor: '#fdf0cf', band: '#1f6f84', fog: [70, 280], mist: [-2, 16, 0.6, 200], sun: '#fff0d2', sunI: 3, dir: [-0.5, 0.75, 0.45], sky: '#e3f1ea', ground: '#c2ad92', hemi: 1.8, lit: 0, snow: 0.35, lamp: [6, 4.2, -62, 0] }],
+    [0.68, { top: '#3b7fa6', mid: '#e8b98f', hor: '#ffd99a', band: '#23507d', fog: [70, 260], mist: [-2, 16, 0.55, 200], sun: '#ffbf80', sunI: 2.9, dir: [-0.85, 0.4, 0.35], sky: '#f2d6bd', ground: '#a9806c', hemi: 1.6, lit: 0.5, snow: 0.2, lamp: [6, 4.2, -62, 10] }],
+    [1, { top: '#1b2f63', mid: '#6a5b96', hor: '#f0a27c', band: '#101b42', fog: [40, 220], mist: [-2, 14, 0.4, 170], sun: '#c5b4ff', sunI: 1.4, dir: [-0.6, 0.7, 0.4], sky: '#8b7fc0', ground: '#7d5560', hemi: 1.4, lit: 1, snow: 0.35, lamp: [6, 4.2, -62, 60] }]],
   build() {
     const g = new T.Group(), R = rng(19), k = new T.Color();
     g.add(terrain(260, 250, 80, 78, height, (x, y, z, nx, ny) => { const s = noise(x * 0.12, z * 0.12); if (z < -36 && z > -122) return k.set('#d9c7a8'); return k.set(ny < 0.75 ? '#3f6d5a' : s > 0.6 ? '#eef3f0' : '#6f8f63'); }, 0, -80).mesh());
@@ -29,7 +29,7 @@ export default {
     FIVE.forEach((f, i) => kokeshi(p, f, { x: lane - 1.9 + i * 0.95, y: 0.08, z: -66 - (i % 2) * 1.4, ry: Math.PI + (i - 2) * 0.05, s: 0.86, hat: false, umbrella: ['#e0402a', '#ffffff', '#f0ab1c', '#1f8a72', '#f07fa4'][i] }));
     pagoda(p, -24, 0, -86, 1.75, { snow: 0.35 });
     // 大 on the mountain and gold cloud bands
-    G.word('大', 24, 0.6, '#ff9b3d', mtx(38, 30, -158, 0, 1, 1, 1, -0.16));
+    G.word('大', 19, 0.6, '#ff9b3d', mtx(33, height(33, -152) + 5, -150, 0, 1, 1, 1, -0.55));
     p.word('京都', 11, 2, ['#d83a24', '#8c2417'], mtx(34, 10, -112, -0.25));
     kasumi(p, -58, 20, -112, 52, '#f0bf3f', 4, 1); kasumi(p, 22, 7, -100, 60, '#f4cb58', 6, 1); kasumi(p, -4, 33, -132, 64, '#f0bf3f', 11, 1); kasumi(p, 70, 24, -122, 46, '#f7d676', 3, 1);
     g.add(p.mesh(), G.mesh(M.glow)); const v = new T.Vector3(), d = new T.Vector3();

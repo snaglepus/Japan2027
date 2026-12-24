@@ -19,7 +19,8 @@ export class World {
     this.cam = new T.PerspectiveCamera(42, 1, 0.3, 700); this.scene.add(this.cam);
     this.hemi = new T.HemisphereLight(0xffffff, 0x888888, 1); this.sun = new T.DirectionalLight(0xffffff, 2); this.sun.castShadow = true;
     const s = small ? 1024 : 2048; this.sun.shadow.mapSize.set(s, s); const c = this.sun.shadow.camera; c.left = -46; c.right = 46; c.top = 46; c.bottom = -46; c.near = 1; c.far = 240; this.sun.shadow.bias = -0.0012; this.sun.shadow.normalBias = 0.05;
-    this.scene.add(this.hemi, this.sun, this.sun.target);
+    this.lamp = new T.PointLight(0xffb066, 0, 60, 1.4); // one warm lamp for lanterns and lit windows
+    this.scene.add(this.hemi, this.sun, this.sun.target, this.lamp);
     // printed sky: a bokashi gradient with the dark band along the top edge
     const tri = new T.BufferGeometry(); tri.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
     const v3 = () => ({ value: new T.Vector3() });
@@ -68,6 +69,7 @@ export class World {
     this.scene.fog.color.setRGB(...E.hor, T.SRGBColorSpace); this.scene.fog.near = E.fog[0]; this.scene.fog.far = E.fog[1];
     const m = uni.uMist.value; m.x = E.mist[0]; m.y = E.mist[1]; m.z = E.mist[2]; m.w = E.mist[3]; uni.uLit.value = E.lit;
     this.hemi.color.setRGB(...E.sky, T.SRGBColorSpace); this.hemi.groundColor.setRGB(...E.ground, T.SRGBColorSpace); this.hemi.intensity = E.hemi; this.sun.color.setRGB(...E.sun, T.SRGBColorSpace); this.sun.intensity = E.sunI;
+    const lp = E.lamp || [0, 0, 0, 0]; this.lamp.intensity = lp[3]; this.lamp.position.set(lp[0], lp[1], lp[2]);
     const c = this.sun.target.position; c.copy(out.look).sub(out.pos).setLength(Math.min(38, d * 0.6)).add(out.pos); c.y = Math.min(c.y, 12); c.set(Math.round(c.x / 2) * 2, Math.round(c.y / 2) * 2, Math.round(c.z / 2) * 2);
     this.sun.position.set(...E.dir).normalize().multiplyScalar(110).add(c);
     this.snow.visible = E.snow > 0.01; this.snow.material.uniforms.t.value = this.time; this.snow.material.uniforms.amt.value = E.snow; this.snow.material.uniforms.c.value.copy(cam.position);

@@ -8,7 +8,7 @@ export default {
     const g = new T.Group(), R = rng(4);
     const sun = paper((p) => p.add(new T.CylinderGeometry(25, 25, 1, 72), '#d93820', mtx(0, 29, -158, 0, 1, 1, 1, Math.PI / 2)), M.disc); g.add(sun);
     const flats = [];
-    const pair = (z, seed, w, h, top, foot, snow, side) => { for (const s of [-1, 1]) { const m = paper((p) => range(p, { w, h, z: 0, seed: seed + s, peaks: 5, top, foot, snow, sides: '#ffffff', x0: s * w * 0.44, base: -14 })); m.position.z = z; m.userData = { s, z }; flats.push(m); g.add(m); } };
+    const pair = (z, seed, w, h, top, foot, snow, side) => { for (const s of [-1, 1]) { const m = paper((p) => range(p, { w, h, z: 0, seed: seed + s, peaks: 5, top, foot, snow, sides: '#ffffff', x0: s * w * 0.44, base: -70, footAt: -14 })); m.position.z = z; m.userData = { s, z }; flats.push(m); g.add(m); } };
     pair(-132, 3, 130, 34, '#4fa3b5', '#d9ecec', '#ffffff'); pair(-104, 8, 110, 29, '#2c8296', '#b9dcdd', '#ffffff'); pair(-76, 14, 96, 23, '#17637c', '#8fc4c9', '#f6fbfc'); pair(-48, 21, 84, 16, '#0f4a66', '#4d97a3', '#eef7f8');
     // cedars on the nearest flat
     const trees = new Paper(); cedar(trees, { s: 1, green: '#0e5a5b', dark: '#0b4850' }); const spots = [];

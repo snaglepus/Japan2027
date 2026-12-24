@@ -6,14 +6,14 @@ const near = road.getSpacedPoints(260);
 function roadAt(x, z) { let d = 1e9, y = 0; for (const p of near) { const q = (p.x - x) ** 2 + (p.z - z) ** 2; if (q < d) { d = q; y = p.y; } } return [Math.sqrt(d), y]; }
 const height = (x, z) => { const [d, y] = roadAt(x, z), k = smooth(3.2, 34, d), up = smooth(20, -330, z); const m = ridge(x * 0.018 + 3, z * 0.018, 4) * lerp(9, 62, up) * k * smooth(4, 90, d + up * 40) + fbm(x * 0.07, z * 0.07, 3) * 3.2 * k; return y - 0.25 + m; };
 export default {
-  env: [[0, { top: '#3f8fc4', mid: '#a9d6e6', hor: '#fdeccb', band: '#1f5f9e', fog: [60, 210], mist: [0, 16, 0.45, 150], sun: '#ffe2ad', sunI: 3, dir: [0.75, 0.5, 0.35], sky: '#cfeaf5', ground: '#b8a68c', hemi: 1.7, lit: 0, snow: 0 }],
-    [0.55, { top: '#2f86c9', mid: '#a5d8ec', hor: '#f3f1e6', band: '#175a9c', fog: [70, 230], mist: [0, 22, 0.4, 170], sun: '#fff3dc', sunI: 3, dir: [0.5, 0.75, 0.4], sky: '#d6eefa', ground: '#c9d3dc', hemi: 1.9, lit: 0, snow: 0.15 }],
-    [1, { top: '#5c9fc4', mid: '#bcdbe6', hor: '#f4f6f6', band: '#2d6d9a', fog: [40, 170], mist: [6, 40, 0.5, 140], sun: '#ffffff', sunI: 2.5, dir: [0.3, 0.8, 0.45], sky: '#e3f1f8', ground: '#d4dee8', hemi: 2.1, lit: 0, snow: 0.8 }]],
+  env: [[0, { top: '#3f8fc4', mid: '#a9d6e6', hor: '#fdeccb', band: '#1f5f9e', fog: [60, 210], mist: [0, 16, 0.45, 150], sun: '#ffe2ad', sunI: 2.5, dir: [0.75, 0.5, 0.35], sky: '#cfeaf5', ground: '#b8a68c', hemi: 1.7, lit: 0, snow: 0 }],
+    [0.55, { top: '#2f86c9', mid: '#a5d8ec', hor: '#f3f1e6', band: '#175a9c', fog: [70, 230], mist: [0, 22, 0.4, 170], sun: '#fff3dc', sunI: 2.1, dir: [0.7, 0.6, 0.4], sky: '#cfe8f8', ground: '#b9c7d6', hemi: 1.6, lit: 0, snow: 0.15 }],
+    [1, { top: '#5c9fc4', mid: '#bcdbe6', hor: '#f4f6f6', band: '#2d6d9a', fog: [40, 170], mist: [6, 40, 0.5, 140], sun: '#ffffff', sunI: 1.9, dir: [0.6, 0.65, 0.45], sky: '#d5e8f4', ground: '#b4c4d6', hemi: 1.65, lit: 0, snow: 0.8 }]],
   cam: null,
   build() {
     const g = new T.Group(), R = rng(31);
-    const cSnow = C('#fbfdff'), cShade = C('#bcd3ea'), cGrass = C('#c9b36b'), cGreen = C('#5f8f5a'), cRock = C('#6c7a94'), k = new T.Color();
-    g.add(terrain(300, 470, 76, 118, height, (x, y, z, nx, ny) => { const s = smooth(-60, -190, z + (noise(x * 0.05, z * 0.05) - 0.5) * 80 - y * 1.5); k.copy(cGrass).lerp(cGreen, smooth(3, 16, y)); if (ny < 0.72) k.lerp(cRock, 0.45); return k.lerp(ny < 0.76 ? cShade : cSnow, s); }, 0, -170).mesh());
+    const cSnow = C('#fbfdff'), cShade = C('#bcd3ea'), cGrass = C('#c9b36b'), cGreen = C('#5f8f5a'), cRock = C('#6c7a94'), k = new T.Color(), tmp = new T.Color();
+    g.add(terrain(300, 470, 76, 118, height, (x, y, z, nx, ny) => { const s = smooth(-60, -190, z + (noise(x * 0.05, z * 0.05) - 0.5) * 80 - y * 1.5); k.copy(cGrass).lerp(cGreen, smooth(3, 16, y)); if (ny < 0.72) k.lerp(cRock, 0.45); return k.lerp(tmp.copy(cShade).lerp(cSnow, smooth(0.62, 0.95, ny)), s); }, 0, -170).mesh());
     g.add(ribbon(road, 6.4, '#f2f3f4', { n: 300, y: 0.1 }).mesh(M.two)); g.add(ribbon(road, 5.6, '#5a6072', { n: 300, y: 0.16 }).mesh(M.two));
     const dash = new Paper(); dash.box(0, 0, 0, 0.16, 0.04, 1.7, '#ffffff'); const D = []; for (let i = 0; i < 110; i++) { const u = (i + 0.5) / 110, a = road.getPointAt(u), d = road.getTangentAt(u); D.push(mtx(a.x, a.y + 0.2, a.z, Math.atan2(d.x, d.z), 1, 1, 1)); } g.add(dash.many(D, M.paper, false));
     const mk = (snow, zones, n) => { const p = new Paper(); cedar(p, { snow, green: snow ? '#2d6554' : '#2f7357', dark: snow ? '#24523f' : '#255c46' }); const L = []; let guard = 0; while (L.length < n && guard++ < n * 12) { const z = lerp(zones[0], zones[1], R()), x = (R() - 0.5) * 170; const [d] = roadAt(x, z); if (d < 5.5 || Math.hypot(x + 34, z + 118) < 25) continue; const y = height(x, z); L.push(mtx(x, y - 0.2, z, R() * 6, 0.8 + R() * 1.1)); } g.add(p.many(L)); };
@@ -36,9 +36,9 @@ export default {
       car.position.copy(p0); car.position.y += 0.16 + Math.sin(time * 9) * 0.012; look.copy(p0).add(fwd); car.lookAt(look.x, p0.y + 0.16 + fwd.y, look.z);
     }, camera(t, time, out) {
       const u = clamp(0.045 + t * 0.86, 0, 0.985), p0 = road.getPointAt(u); fwd.copy(road.getTangentAt(u)); side.set(-fwd.z, 0, fwd.x).normalize();
-      const swing = Math.sin(t * Math.PI * 2.2 + 0.4), castle = Math.exp(-(((t - 0.4) / 0.13) ** 2));
-      cam.copy(p0).addScaledVector(fwd, lerp(-15, -19, castle)).addScaledVector(side, lerp(swing * 7, 11, castle)); cam.y = Math.max(p0.y + lerp(6, 9, castle), height(cam.x, cam.z) + 2.6);
-      out.pos.copy(cam); out.look.copy(p0).addScaledVector(fwd, 9).addScaledVector(side, -9 * castle); out.look.y += 2.2 + castle * 5 + smooth(0.75, 1, t) * 7;
+      const swing = Math.sin(t * Math.PI * 2.2 + 0.4), castle = Math.exp(-(((t - 0.38) / 0.19) ** 2));
+      cam.copy(p0).addScaledVector(fwd, lerp(-14, -13, castle)).addScaledVector(side, lerp(swing * 6, 17, castle)); cam.y = Math.max(p0.y + lerp(5.6, 9, castle), height(cam.x, cam.z) + 2.6);
+      out.pos.copy(cam); out.look.copy(p0).addScaledVector(fwd, 7); out.look.y += 1.8 + smooth(0.75, 1, t) * 1.6; look.set(lerp(p0.x, -34, 0.5), p0.y + 3.4, lerp(p0.z, -118, 0.5)); out.look.lerp(look, castle * 0.86);
     } };
   },
 };

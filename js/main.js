@@ -54,7 +54,7 @@ function measure() {
 /* ---------- animated version ---------- */
 function start() {
   let world; const canvas = $('#world');
-  try { world = new World(canvas, { small: small() }); } catch (e) { say('no WebGL: ' + e.message); root.classList.remove('anim'); return; }
+  try { world = DEBUG && new URLSearchParams(location.search).has('stub') ? { r: { info: { render: {} } }, sun: {}, sway: {}, size() {}, ensure: async () => {}, render(id) { root.style.background = `url(img/${id}.webp) center/cover fixed`; document.body.style.background = 'none'; return true; } } : new World(canvas, { small: small() }); } catch (e) { say('no WebGL: ' + e.message); root.classList.remove('anim'); return; }
   root.classList.add('anim');
   canvas.addEventListener('webglcontextlost', () => { root.classList.remove('anim'); measure(); });
   const kas = $('#kasumi'), N = 9, bands = Array.from({ length: N }, (_, i) => { const d = document.createElement('div'); d.style.top = `${i * 11.1 - 2}%`; kas.append(d); return { d, s: i % 2 ? 1 : -1, o: ((i * 5) % N) / N }; });
@@ -109,7 +109,7 @@ say(`calm=${calm.matches} gl2=${!!window.WebGL2RenderingContext}`);
 if (calm.matches || !window.WebGL2RenderingContext) still(); else start();
 if (!root.classList.contains('anim')) still();
 function still() {
-  measure(); chapters.forEach((c) => $('.scene', c).style.setProperty('--still', `url(${new URL(`img/${c.id}.webp`, document.baseURI)})`));
+  measure(); const pic = (el, id) => el.style.setProperty('--still', `url(${new URL(`img/${id}.webp`, document.baseURI)})`); pic($('.hero'), 'hero'); chapters.forEach((c) => pic($('.scene', c), c.id));
   addEventListener('scroll', () => sign(scrollY), { passive: true }); addEventListener('resize', () => { measure(); sign(scrollY); }); sign(scrollY); document.fonts?.ready.then(() => { measure(); sign(scrollY); });
   if (location.hash.length > 1) go(location.hash.slice(1), false);
 }

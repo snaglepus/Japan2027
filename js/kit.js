@@ -178,12 +178,12 @@ export function terrain(w, d, nx, nz, h, colour, cx = 0, cz = 0) {
   g.setAttribute('position', new T.BufferAttribute(P, 3)); return p.add(g, colour);
 }
 // a flat, cut-out mountain range with a snow line, like a stage flat
-export function range(p, { w, h, base = -8, z, depth = 1.2, seed = 1, peaks = 7, top, foot, snow, rough = 1, x0 = 0, sides }) {
+export function range(p, { w, h, base = -8, z, depth = 1.2, seed = 1, peaks = 7, top, foot, snow, rough = 1, x0 = 0, sides, footAt = base }) {
   const N = 90, pts = [], r = rng(seed), pk = Array.from({ length: peaks }, (_, i) => [((i + 0.2 + r() * 0.6) / peaks - 0.5) * w, (0.55 + r() * 0.45) * h, w / peaks * (0.7 + r() * 0.5)]);
   const f = (x) => { let y = 0; for (const [px, py, pw] of pk) y = Math.max(y, py * (1 - Math.pow(Math.abs(x - px) / pw, 0.86))); return y + (noise(x * 0.35 + seed * 9, seed) - 0.5) * 1.6 * rough; };
   for (let i = 0; i <= N; i++) { const x = -w / 2 + (w * i) / N; pts.push([x, f(x)]); }
   const T0 = C(top), F0 = C(foot);
-  const grad = (x, y) => _col.copy(F0).lerp(T0, smooth(base, h * 0.75, y));
+  const grad = (x, y) => _col.copy(F0).lerp(T0, smooth(footAt, h * 0.75, y));
   p.cut([[-w / 2, base], ...pts, [w / 2, base]].reverse(), depth, sides ? (x, y, zz, nx, ny, nz) => (Math.abs(nz) > 0.5 ? grad(x, y) : C(sides)) : grad, mtx(x0, 0, z));
   if (snow) {
     const cap = pts.filter(([, y]) => y > h * 0.42).length > 4;
@@ -201,8 +201,8 @@ export function cedar(p, { x = 0, y = 0, z = 0, s = 1, snow = 0.7, green = '#1f4
 }
 // low rounded cloud bands from old picture scrolls (suyari-gasumi)
 export function kasumi(p, x, y, z, w, colour, seed = 1, depth = 0.35) {
-  const r = rng(seed); const n = 2 + Math.floor(r() * 2);
-  for (let i = 0; i < n; i++) { const ww = w * (0.5 + r() * 0.5), h = 0.9, ox = (r() - 0.5) * w * 0.5; const s = new T.Shape(); s.moveTo(-ww / 2, 0); s.lineTo(ww / 2, 0); s.absarc(ww / 2, h / 2, h / 2, -Math.PI / 2, Math.PI / 2, false); s.lineTo(-ww / 2, h); s.absarc(-ww / 2, h / 2, h / 2, Math.PI / 2, Math.PI * 1.5, false); p.cut(s, depth, colour, mtx(x + ox, y + i * 0.82, z + i * 0.12)); }
+  const r = rng(seed); const n = 2 + Math.floor(r() * 2), h = clamp(w * 0.034, 0.9, 3.4);
+  for (let i = 0; i < n; i++) { const ww = w * (0.5 + r() * 0.5), ox = (r() - 0.5) * w * 0.5; const s = new T.Shape(); s.moveTo(-ww / 2, 0); s.lineTo(ww / 2, 0); s.absarc(ww / 2, h / 2, h / 2, -Math.PI / 2, Math.PI / 2, false); s.lineTo(-ww / 2, h); s.absarc(-ww / 2, h / 2, h / 2, Math.PI / 2, Math.PI * 1.5, false); p.cut(s, depth, colour, mtx(x + ox, y + i * h * 0.91, z + i * 0.12)); }
 }
 
 /* ---------- buildings ---------- */
