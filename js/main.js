@@ -3,16 +3,7 @@ import { World } from './world.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
-const calm = matchMedia('(prefers-reduced-motion: reduce)'), DEBUG = new URLSearchParams(location.search).has('debug');
-const Q = new URLSearchParams(location.search);
-if (Q.has('sheet')) { // contact sheet for checking: press n for the next set
-  const [w, h] = Q.get('sheet').split('x').map(Number), cols = w < 700 ? 4 : 2, k = Math.min((innerWidth / cols) / w, (innerHeight / (w < 700 ? 1 : 2)) / h), n = w < 700 ? 4 : 4, L = ['hero:0', 'hero:.75', 'route:0.02', 'route:.35', 'route:.62', 'route:.99'];
-  $$('.ch').forEach((c) => { L.push(...['y-.35', 'y.25', 'y.8'].slice(0, c.id === 'haneda' || c.id === 'okuhida' ? 3 : 2).map((v) => c.id + ':' + v)); $$('.card', c).forEach((q) => L.push(c.id + ':' + q.dataset.cam)); }); L.push('x:#plan', 'x:#todo', 'x:#stamps', 'x:footer'); let i = -n; if (Q.has('i')) i = +Q.get('i') - n;
-  addEventListener('keydown', (e) => { if (e.key !== 'n' && e.key !== 'b') return; i += e.key === 'n' ? n : -n; document.body.innerHTML = L.slice(i, i + n).map((v, j) => { const u = new URL(location); u.searchParams.delete('sheet'); u.searchParams.set('at', v); return `<iframe src="${u}" style="position:fixed;border:0;width:${w}px;height:${h}px;transform-origin:0 0;transform:translate(${(j % cols) * w * k}px,${Math.floor(j / cols) * h * k}px) scale(${k * 0.99})"></iframe>`; }).join('') + `<b style="position:fixed;bottom:0;right:0;background:#fff">${i} ${L.slice(i, i + n)}</b>`; });
-  document.body.innerHTML = 'ready'; throw new Error('sheet');
-}
-let panel; const say = (m) => { if (!DEBUG) return; if (!panel) { panel = document.body.appendChild(document.createElement('pre')); panel.style.cssText = 'position:fixed;right:0;bottom:0;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:4px;margin:0;max-width:60vw;white-space:pre-wrap'; $$('main,dialog,footer,#sign').forEach((e) => e.setAttribute('aria-hidden', 'true')); } panel.textContent = m; };
-if (DEBUG) { say('start'); addEventListener('error', (e) => say('ERR ' + e.message + ' ' + e.filename + ':' + e.lineno)); addEventListener('unhandledrejection', (e) => say('REJ ' + (e.reason?.stack || e.reason))); }
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- things that work without any animation ---------- */
 const sections = $$('main > section'), chapters = $$('.ch');
@@ -61,7 +52,7 @@ function measure() {
 /* ---------- animated version ---------- */
 function start() {
   let world; const canvas = $('#world');
-  try { world = DEBUG && new URLSearchParams(location.search).has('stub') ? { r: { info: { render: {} } }, sun: {}, sway: {}, size() {}, ensure: async () => {}, render(id) { root.style.background = `url(img/${id}.webp) center/cover fixed`; document.body.style.background = 'none'; return true; } } : new World(canvas, { small: small() }); } catch (e) { say('no WebGL: ' + e.message); root.classList.remove('anim'); return; }
+  try { world = new World(canvas, { small: small() }); } catch { root.classList.remove('anim'); return; }
   root.classList.add('anim');
   canvas.addEventListener('webglcontextlost', () => { root.classList.remove('anim'); measure(); });
   const kas = $('#kasumi'), N = 9, bands = Array.from({ length: N }, (_, i) => { const d = document.createElement('div'); d.style.top = `${i * 11.1 - 2}%`; kas.append(d); return { d, s: i % 2 ? 1 : -1, o: ((i * 5) % N) / N }; });
@@ -77,7 +68,7 @@ function start() {
   resize(true); new ResizeObserver(() => resize()).observe(document.body); addEventListener('resize', () => resize()); document.fonts?.ready.then(measure);
   if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', (e) => { world.aim = [e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5]; }, { passive: true });
 
-  const order = story.map((s) => s.id); let warm = 0; const preload = () => { const id = order[warm++]; if (!id) return; world.ensure(id).then(() => (window.requestIdleCallback || setTimeout)(preload, { timeout: 900 })); };
+  const order = story.map((s) => s.id); let warm = 0; const preload = () => { const id = order[warm++]; if (!id || (small() && warm > 3)) return; world.ensure(id).then(() => (window.requestIdleCallback || setTimeout)(preload, { timeout: 900 })); };
   const place = (s, y) => { const S = s.S; let i = 0; while (i < S.length - 1 && y > S[i + 1][0]) i++; if (y <= S[0][0]) { const k = clamp((S[0][0] - y) / vh, 0, 1.6); return [S[0][1] - k * 0.05, S[0][2] * (1 - k)]; } if (i >= S.length - 1) return [S.at(-1)[1] + clamp((y - S.at(-1)[0]) / vh) * 0.03, S.at(-1)[2]]; const f = (y - S[i][0]) / (S[i + 1][0] - S[i][0]); return [lerp(S[i][1], S[i + 1][1], f), lerp(S[i][2], S[i + 1][2], ease(f))]; };
 
   function map(y) {
@@ -105,14 +96,12 @@ function start() {
     if (!world.render(s.id, ts, dt, small() ? 0 : sd, lf)) return;
     // keep it smooth on slower machines
     if (raw < 200 && ++frames > 20) { slow = slow * 0.95 + raw * 0.05; if (frames > 70 && slow > 26 && q > 0.7) { q = Math.max(0.7, q * 0.8); frames = 21; slow = 16; world.size(W, H, q); } else if (frames > 70 && slow > 30 && world.sun.castShadow) { world.sun.castShadow = false; frames = 21; slow = 16; } }
-    if (DEBUG) say(`${s.id} t=${ts.toFixed(2)} ${slow.toFixed(0)}ms q=${q.toFixed(2)} calls=${world.r.info.render.calls} tris=${world.r.info.render.triangles} ${W}x${H}`);
   }
   world.ensure('hero').then(() => { root.classList.add('ready'); warm = 1; preload(); });
-  const jump = () => { const at = new URLSearchParams(location.search).get('at'); if (at) { const [id, v] = at.split(':'), s = story.find((c) => c.id === id); if (s) { const S = s.S, w = +v; let i = 0; while (i < S.length - 2 && w > S[i + 1][1]) i++; scrollTo({ top: v === undefined ? s.tTop + vh * 0.2 : v[0] === 'y' ? s.tTop + vh * +v.slice(1) : lerp(S[i][0], S[i + 1]?.[0] ?? S[i][0], clamp((w - S[i][1]) / ((S[i + 1]?.[1] ?? 1) - S[i][1] || 1))), behavior: 'instant' }); } else if (id === 'x') { const e = $(v); scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: 'instant' }); } else if (id === 'route') scrollTo(0, mapTop + (mapH - vh) * +(v || 0)); } else if (location.hash.length > 1) go(location.hash.slice(1), false); };
+  const jump = () => { if (location.hash.length > 1) go(location.hash.slice(1), false); };
   requestAnimationFrame(() => { measure(); jump(); requestAnimationFrame(frame); });
 }
 
-say(`calm=${calm.matches} gl2=${!!window.WebGL2RenderingContext}`);
 if (calm.matches || !window.WebGL2RenderingContext) still(); else start();
 if (!root.classList.contains('anim')) still();
 function still() {
