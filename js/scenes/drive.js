@@ -37,8 +37,8 @@ export default {
     }, camera(t, time, out) {
       const u = clamp(0.045 + t * 0.86, 0, 0.985), p0 = road.getPointAt(u); fwd.copy(road.getTangentAt(u)); side.set(-fwd.z, 0, fwd.x).normalize();
       const swing = Math.sin(t * Math.PI * 2.2 + 0.4), castle = Math.exp(-(((t - 0.38) / 0.19) ** 2));
-      cam.copy(p0).addScaledVector(fwd, lerp(-14, -13, castle)).addScaledVector(side, lerp(swing * 6, 17, castle)); cam.y = Math.max(p0.y + lerp(5.6, 9, castle), height(cam.x, cam.z) + 2.6);
-      out.pos.copy(cam); out.look.copy(p0).addScaledVector(fwd, 7); out.look.y += 1.8 + smooth(0.75, 1, t) * 1.6; look.set(lerp(p0.x, -34, 0.5), p0.y + 3.4, lerp(p0.z, -118, 0.5)); out.look.lerp(look, castle * 0.86);
+      cam.copy(p0).addScaledVector(fwd, lerp(-14, -13, castle)).addScaledVector(side, lerp(swing * 6, 25, castle)); cam.y = Math.max(p0.y + lerp(5.6, 10.5, castle), height(cam.x, cam.z) + 2.6);
+      out.pos.copy(cam); out.look.copy(p0).addScaledVector(fwd, 7); out.look.y += 1.8 + smooth(0.75, 1, t) * 1.6; look.set(lerp(p0.x, -34, 0.45), p0.y + 5.2, lerp(p0.z, -118, 0.45)); out.look.lerp(look, castle * 0.86);
     } };
   },
 };

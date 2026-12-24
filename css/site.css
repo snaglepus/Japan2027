@@ -89,6 +89,7 @@ h1 span+span{color:#fff}
 .legs .d{font-size:15px;font-weight:700;grid-area:1/1}.legs b{font-size:20px;font-weight:900;line-height:1.3;grid-area:2/1}.legs b span{font:400 19px var(--big);margin-right:.2em}
 .legs .moons{grid-area:1/2;display:flex;gap:5px;justify-content:end;align-items:center}.moons i{width:12px;height:12px;border-radius:50%;background:#fff}
 .legs .n{display:none}.legs .s{grid-area:2/2;font-size:15px;font-weight:700;align-self:center}.legs .s.open{border:1.5px dashed currentColor;padding:0 8px;border-radius:99px}
+#route .booked{color:inherit}.m-train{fill-rule:evenodd}
 .legs .on a,.legs a:hover{background:#fff;color:var(--ink)}.legs .on i,.legs a:hover i{background:var(--shu)}
 .anim #route{height:520vh}.anim .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
 
