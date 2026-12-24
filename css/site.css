@@ -92,7 +92,7 @@ h1 span+span{color:#fff}
 .legs .n{display:none}.legs .s{grid-area:2/2;font-size:15px;font-weight:700;align-self:center}.legs .s.open{border:1.5px dashed currentColor;padding:0 8px;border-radius:99px}
 #route .booked{color:inherit}.m-train{fill-rule:evenodd}
 .legs .on a,.legs a:hover{background:#fff;color:var(--ink)}.legs .on i,.legs a:hover i{background:var(--shu)}
-.anim #route{height:440vh}.anim .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+.anim #route{height:380vh}.anim .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
 
 /* chapter title cards */
 .ch{position:relative}
@@ -104,7 +104,7 @@ h1 span+span{color:#fff}
 .intro h2{font-size:clamp(46px,8vw,124px);letter-spacing:-.025em;line-height:.95;margin:.1em 0 .24em -.03em}
 .intro .when{font-weight:700;font-size:19px}.intro p:last-child{font-size:clamp(19px,1.7vw,23px);line-height:1.45;max-width:24em}
 .stamp{position:absolute;width:clamp(116px,15vw,196px);aspect-ratio:1;right:calc(max(5vw,20px) + min(25vh,17vw)*.62);bottom:7vh;color:var(--ac);transform:rotate(-13deg)}
-.anim .title{background:none;height:195vh}.anim .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:0;opacity:var(--in,0)}
+.anim .title{background:none;height:172vh}.anim .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:0;opacity:var(--in,0)}
 .anim .kanji span{transform:translateY(calc((1 - var(--in,0))*30%*var(--i,1)))}.anim .stamp{transition:transform .32s cubic-bezier(.3,1.5,.5,1),opacity .12s;transform:rotate(9deg) scale(1.9);opacity:0}.anim .hit .stamp{transform:rotate(-13deg);opacity:1}
 
 /* cards, like oversized rail tickets */
@@ -122,7 +122,7 @@ h1 span+span{color:#fff}
 .booked b{background:var(--shu);color:#fff}.booked{color:#a82812}.open b{border:2.5px dashed var(--ink)}.idea b{border:2.5px solid var(--link);color:var(--link);border-radius:4px}
 .anim .scene{background:none;padding-block:0 60vh;display:block}
 .anim .view{display:block;height:64vh}.anim .view.s{height:34vh}
-.anim .card{margin-bottom:calc(46vh/var(--z,1))}.anim .card.r{margin-left:auto}
+.anim .card{margin-bottom:calc(42vh/var(--z,1))}.anim .card.r{margin-left:auto}
 .anim .card{transform:translateY(46px) rotate(var(--tilt,2deg));transition:transform .8s cubic-bezier(.2,.9,.25,1)}.anim .card.r{--tilt:-2deg}.anim .card.seen{transform:none}
 .anim .seal b{transition:transform .34s .42s cubic-bezier(.3,1.7,.5,1);transform:scale(1.8) rotate(24deg)}.anim .seen .seal b{transform:rotate(-8deg)}
 
@@ -163,9 +163,9 @@ symbol text{font-family:var(--big);font-size:15.5px}
   .pin{padding:96px 18px 30px;grid-template-columns:1fr auto;gap:10px}
   .kanji{font-size:min(23svh,37vw);grid-area:1/2;align-self:start}#okuhida .kanji,#drive .kanji,#shinkansen .kanji{font-size:min(17.5svh,32vw)}
   .intro{grid-area:1/1/2/3;padding-bottom:0}.intro h2{font-size:clamp(40px,13.4vw,76px)}.intro p:last-child{max-width:19em;font-size:18px}.stamp{right:auto;left:18px;bottom:auto;top:92px;width:118px}
-  .anim .title{height:190vh}
+  .anim .title{height:170vh}
   .card{width:100%;max-width:460px;margin-inline:auto}.card header{grid-template-columns:52px 1fr auto;gap:4px 12px;padding:13px 14px 12px}.wd{width:52px;height:52px;font-size:31px}.card h3{font-size:21px}.card>p{margin-inline:16px}
-  .anim .card{margin-bottom:52vh}.anim .card.r{margin-inline:auto}.anim .view{height:60vh}.anim .view.s{height:28vh}
+  .anim .card{margin-bottom:45vh}.anim .card.r{margin-inline:auto}.anim .view{height:60vh}.anim .view.s{height:28vh}
   .anim .scene{padding-inline:12px}
   .cols{grid-template-columns:1fr}
   table,tbody{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:5.6em 1fr;gap:0 10px;padding:11px 0;border-bottom:1.5px solid #17182b26}tbody th,td{border:0;padding:0;white-space:normal}tbody th b{display:block}tbody th{grid-area:1/1/4/2}.pl span{min-width:0;margin-right:.3em}.bed{font-size:15px}
