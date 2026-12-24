@@ -72,7 +72,7 @@ h1 span+span{color:#fff}
 /* route map */
 #route{background:var(--shu);color:#fff;overflow:clip}
 .stage{display:grid;grid-template:auto 1fr/minmax(0,1fr) 400px;gap:8px 36px;width:min(1400px,100% - 40px);margin:auto;padding:96px 0 36px;min-height:100vh;align-content:center}
-.head{grid-area:1/2;align-self:end}.head h2{font-size:clamp(30px,3.1vw,46px)}.head p{margin-top:10px;font-weight:700}
+.head{grid-area:1/2;align-self:end;position:relative;z-index:1;background:var(--shu);box-shadow:0 0 0 12px var(--shu)}.head h2{font-size:clamp(30px,3.1vw,46px)}.head p{margin-top:10px;font-weight:700}
 .map{grid-area:1/1/3/2;align-self:center}.map svg{display:block;width:100%;height:auto;max-height:calc(100vh - 130px);overflow:visible}
 .land{fill:#fff;stroke:#17182b;stroke-width:1.6;stroke-linejoin:round}
 .alps path{fill:#9cc3d6}.alps .sn{fill:#fff;stroke:#9cc3d6;stroke-width:1}
@@ -157,7 +157,7 @@ symbol text{font-family:var(--big);font-size:15.5px}
   h1{grid-area:1/1;font-size:24vw;white-space:normal}h1 span{display:block}.tate{grid-area:2/1;justify-self:end;font-size:29px;margin-top:10px}
   .hero .sub{grid-area:3/1;max-width:none;padding:13px 15px}.people{grid-area:4/1;margin-top:8px;justify-content:space-between;padding:8px 8px 6px}.people li{width:auto;flex:1}.koke{width:29px;height:46px}.cue{grid-column:1;margin-top:10px}
   .stage{grid-template:auto auto auto/1fr;width:calc(100% - 28px);padding:78px 0 14px;gap:6px;align-content:start}
-  .head{grid-area:1/1}.head h2{font-size:27px}.head p{display:none}.map{grid-area:2/1;margin:6px -14px 4px;border-block:3px solid #fff}.legs{grid-area:3/1;align-self:start}
+  .head{grid-area:1/1;box-shadow:none}.head h2{font-size:27px}.head p{display:none}.map{grid-area:2/1;margin:6px -14px 4px;border-block:3px solid #fff}.legs{grid-area:3/1;align-self:start}
   .map svg{max-height:42svh;overflow:hidden}.legs{border-top:0}.stops text{font-size:36px;stroke-width:9px}.stops .ro{font-size:27px}.fuji{font-size:27px}.stops circle{r:14px}.leg{stroke-width:11}
   .legs a{grid-template-columns:5.4em 1fr auto;padding:0 8px;min-height:clamp(40px,5.7svh,50px);align-items:center}.legs .d{grid-area:1/1;font-size:14px}.legs b{grid-area:1/2;font-size:16.5px}.legs b span{display:none}.legs .moons{grid-area:1/3;gap:3px}.moons i{width:9px;height:9px}.legs .s{display:none}.legs .s.open{display:block;grid-area:1/2;justify-self:end;font-size:13px;padding:0 6px;margin-right:4px}
   .pin{padding:96px 18px 30px;grid-template-columns:1fr auto;gap:10px}
