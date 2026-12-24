@@ -4,7 +4,13 @@ import { World } from './world.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), DEBUG = new URLSearchParams(location.search).has('debug');
-const Q = new URLSearchParams(location.search); if (Q.has('phone')) { const u = new URL(location); u.searchParams.delete('phone'); document.body.innerHTML = `<iframe src="${u}" style="width:${Q.get('phone') || 390}px;height:844px;border:0;display:block;margin:auto"></iframe>`; document.body.style.background = '#888'; throw new Error('phone preview'); }
+const Q = new URLSearchParams(location.search);
+if (Q.has('sheet')) { // contact sheet for checking: press n for the next set
+  const [w, h] = Q.get('sheet').split('x').map(Number), cols = w < 700 ? 4 : 2, k = Math.min((innerWidth / cols) / w, (innerHeight / (w < 700 ? 1 : 2)) / h), n = w < 700 ? 4 : 4, L = ['hero:0', 'hero:.75', 'route:0.02', 'route:.35', 'route:.62', 'route:.99'];
+  $$('.ch').forEach((c) => { L.push(...['y-.35', 'y.25', 'y.8'].slice(0, c.id === 'haneda' || c.id === 'okuhida' ? 3 : 2).map((v) => c.id + ':' + v)); $$('.card', c).forEach((q) => L.push(c.id + ':' + q.dataset.cam)); }); L.push('x:#plan', 'x:#todo', 'x:#stamps', 'x:footer'); let i = -n; if (Q.has('i')) i = +Q.get('i') - n;
+  addEventListener('keydown', (e) => { if (e.key !== 'n' && e.key !== 'b') return; i += e.key === 'n' ? n : -n; document.body.innerHTML = L.slice(i, i + n).map((v, j) => { const u = new URL(location); u.searchParams.delete('sheet'); u.searchParams.set('at', v); return `<iframe src="${u}" style="position:fixed;border:0;width:${w}px;height:${h}px;transform-origin:0 0;transform:translate(${(j % cols) * w * k}px,${Math.floor(j / cols) * h * k}px) scale(${k * 0.99})"></iframe>`; }).join('') + `<b style="position:fixed;bottom:0;right:0;background:#fff">${i} ${L.slice(i, i + n)}</b>`; });
+  document.body.innerHTML = 'ready'; throw new Error('sheet');
+}
 let panel; const say = (m) => { if (!DEBUG) return; if (!panel) { panel = document.body.appendChild(document.createElement('pre')); panel.style.cssText = 'position:fixed;right:0;bottom:0;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:4px;margin:0;max-width:60vw;white-space:pre-wrap'; $$('main,dialog,footer,#sign').forEach((e) => e.setAttribute('aria-hidden', 'true')); } panel.textContent = m; };
 if (DEBUG) { say('start'); addEventListener('error', (e) => say('ERR ' + e.message + ' ' + e.filename + ':' + e.lineno)); addEventListener('unhandledrejection', (e) => say('REJ ' + (e.reason?.stack || e.reason))); }
 
@@ -102,7 +108,7 @@ function start() {
     if (DEBUG) say(`${s.id} t=${ts.toFixed(2)} ${slow.toFixed(0)}ms q=${q.toFixed(2)} calls=${world.r.info.render.calls} tris=${world.r.info.render.triangles} ${W}x${H}`);
   }
   world.ensure('hero').then(() => { root.classList.add('ready'); warm = 1; preload(); });
-  const jump = () => { const at = new URLSearchParams(location.search).get('at'); if (at) { const [id, v] = at.split(':'), s = story.find((c) => c.id === id); if (s) { const S = s.S, w = +v; let i = 0; while (i < S.length - 2 && w > S[i + 1][1]) i++; scrollTo({ top: v === undefined ? s.tTop + vh * 0.2 : v[0] === 'y' ? s.tTop + vh * +v.slice(1) : lerp(S[i][0], S[i + 1]?.[0] ?? S[i][0], clamp((w - S[i][1]) / ((S[i + 1]?.[1] ?? 1) - S[i][1] || 1))), behavior: 'instant' }); } else if (id === 'route') scrollTo(0, mapTop + (mapH - vh) * +(v || 0)); } else if (location.hash.length > 1) go(location.hash.slice(1), false); };
+  const jump = () => { const at = new URLSearchParams(location.search).get('at'); if (at) { const [id, v] = at.split(':'), s = story.find((c) => c.id === id); if (s) { const S = s.S, w = +v; let i = 0; while (i < S.length - 2 && w > S[i + 1][1]) i++; scrollTo({ top: v === undefined ? s.tTop + vh * 0.2 : v[0] === 'y' ? s.tTop + vh * +v.slice(1) : lerp(S[i][0], S[i + 1]?.[0] ?? S[i][0], clamp((w - S[i][1]) / ((S[i + 1]?.[1] ?? 1) - S[i][1] || 1))), behavior: 'instant' }); } else if (id === 'x') { const e = $(v); scrollTo({ top: e.getBoundingClientRect().top + scrollY, behavior: 'instant' }); } else if (id === 'route') scrollTo(0, mapTop + (mapH - vh) * +(v || 0)); } else if (location.hash.length > 1) go(location.hash.slice(1), false); };
   requestAnimationFrame(() => { measure(); jump(); requestAnimationFrame(frame); });
 }
 
