@@ -119,7 +119,7 @@ h1 span+span{color:#fff}
 .know{font-size:16px;padding:0}.know b{display:block;color:var(--link);font-weight:900}
 .seal{display:grid;justify-items:center;gap:3px;font-size:13px;font-weight:700;line-height:1.1;text-align:center;width:52px}
 .seal b{display:grid;place-items:center;width:42px;height:42px;font:400 23px/1 var(--big);border-radius:50%}
-.booked b{background:var(--shu);color:#fff}.booked{color:#a82812}.open b{border:2.5px dashed var(--ink)}.idea b{border:2.5px solid var(--link);color:var(--link);border-radius:4px}
+.booked b{background:var(--shu);color:#fff}.set b{background:var(--link);color:#fff}.booked{color:#a82812}.open b{border:2.5px dashed var(--ink)}.idea b{border:2.5px solid var(--link);color:var(--link);border-radius:4px}
 .anim .scene{background:none;padding-block:0 60vh;display:block}
 .anim .view{display:block;height:64vh}.anim .view.s{height:34vh}
 .anim .card{margin-bottom:calc(42vh/var(--z,1))}.anim .card.r{margin-left:auto}
