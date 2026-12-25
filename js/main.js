@@ -1,5 +1,6 @@
 // Scroll story: page position drives the paper scenes, the cloud bands, the map and the station sign.
 import { World } from './world.js';
+import { quests } from './quests.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
@@ -12,8 +13,10 @@ const dialog = $('#line'), signBtn = $('#sign button');
 signBtn.addEventListener('click', () => dialog.showModal());
 $('.close', dialog).addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+const side = quests();
 const go = (id, push = true) => {
   const el = document.getElementById(id); if (!el) return;
+  if (el.matches('details.q')) { el.closest('.card').scrollIntoView({ block: 'center', behavior: 'instant' }); if (!side.open(id)) el.open = true; return; }
   const y = el.getBoundingClientRect().top + scrollY + (root.classList.contains('anim') && el.classList.contains('ch') ? innerHeight * 0.2 : 0);
   scrollTo({ top: id === 'top' ? 0 : y, behavior: 'instant' }); if (push) history.replaceState(null, '', '#' + id);
   const h = $('h1,h2', el); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -29,7 +32,7 @@ let nowAt = -1;
 function sign(y) {
   let i = 0; for (let k = 0; k < names.length; k++) if (names[k].top <= y + innerHeight * 0.45) i = k;
   const s = names[i], next = names[i + 1]; const p = clamp((y + innerHeight * 0.45 - s.top) / Math.max(1, (next?.top ?? root.scrollHeight) - s.top)); signBtn.style.setProperty('--p', p.toFixed(3));
-  if (i === nowAt) return; nowAt = i; $('#s-jp').textContent = s.jp; $('#s-name').textContent = s.name; $('#s-prev').textContent = names[i - 1]?.name ?? 'Sydney'; $('#s-next').textContent = next?.name ?? 'Sydney';
+  side.at(y); if (i === nowAt) return; nowAt = i; $('#s-jp').textContent = s.jp; $('#s-name').textContent = s.name; $('#s-prev').textContent = names[i - 1]?.name ?? 'Sydney'; $('#s-next').textContent = next?.name ?? 'Sydney';
   signBtn.style.setProperty('--line', getComputedStyle(s.el).getPropertyValue('--link').trim() || '#0b5f78');
   $$('a', dialog).forEach((a) => (a.hash === '#' + s.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
 }
@@ -38,7 +41,7 @@ function sign(y) {
 let vh = innerHeight, stops = {}, mapTop = 0, mapH = 0, story = [];
 const small = () => innerWidth <= 860;
 function measure() {
-  vh = innerHeight; const y = scrollY; for (const n of names) n.top = n.el.getBoundingClientRect().top + y;
+  vh = innerHeight; const y = scrollY; for (const n of names) n.top = n.el.getBoundingClientRect().top + y; side.measure();
   if (!root.classList.contains('anim')) return;
   story = [$('#top'), ...chapters].map((el) => {
     const r = el.getBoundingClientRect(), S = [];
