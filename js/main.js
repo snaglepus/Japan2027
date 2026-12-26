@@ -17,6 +17,7 @@ const side = quests();
 const go = (id, push = true) => {
   const el = document.getElementById(id); if (!el) return;
   if (el.matches('details.q')) { el.closest('.card').scrollIntoView({ block: 'center', behavior: 'instant' }); if (!side.open(id)) el.open = true; return; }
+  if (el.matches('.card')) { el.scrollIntoView({ block: 'center', behavior: 'instant' }); if (push) history.replaceState(null, '', '#' + id); return; }
   const y = el.getBoundingClientRect().top + scrollY + (root.classList.contains('anim') && el.classList.contains('ch') ? innerHeight * 0.2 : 0);
   scrollTo({ top: id === 'top' ? 0 : y, behavior: 'instant' }); if (push) history.replaceState(null, '', '#' + id);
   const h = $('h1,h2', el); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }

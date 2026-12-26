@@ -115,7 +115,7 @@ h1 span+span{color:#fff}
 .card header{display:grid;grid-template-columns:62px 1fr auto;gap:4px 14px;align-items:start;padding:16px 18px 14px 18px;background:#fff;border-bottom:2px dashed var(--link)}
 .wd{display:grid;place-items:center;width:62px;height:62px;background:var(--link);color:#fff;font:400 38px/1 var(--big);border-radius:3px}
 .date{font-size:15px;font-weight:700;color:var(--link);line-height:1.35}.card h3{font-size:24px;line-height:1.16;margin-top:3px}
-.card>p,.card>ul{margin:13px 20px 0;background:#fff;box-shadow:0 0 0 5px #fff}.card a{color:var(--link);font-weight:700}
+.card>p,.card>ul,.card>ol{margin:13px 20px 0;background:#fff;box-shadow:0 0 0 5px #fff}.card a{color:var(--link);font-weight:700}
 .know{font-size:16px;padding:0}.know b{display:block;color:var(--link);font-weight:900}
 .seal{display:grid;justify-items:center;gap:3px;font-size:13px;font-weight:700;line-height:1.1;text-align:center;width:52px}
 .seal b{display:grid;place-items:center;width:42px;height:42px;font:400 23px/1 var(--big);border-radius:50%}
@@ -125,6 +125,9 @@ h1 span+span{color:#fff}
 .anim .card{margin-bottom:calc(42vh/var(--z,1))}.anim .card.r{margin-left:auto}
 .anim .card{transform:translateY(46px) rotate(var(--tilt,2deg));transition:transform .8s cubic-bezier(.2,.9,.25,1)}.anim .card.r{--tilt:-2deg}.anim .card.seen{transform:none}
 .anim .seal b{transition:transform .34s .42s cubic-bezier(.3,1.7,.5,1);transform:scale(1.8) rotate(24deg)}.anim .seen .seal b{transform:rotate(-8deg)}
+.addr{list-style:none;counter-reset:a;padding:0}.addr li{counter-increment:a;position:relative;padding-left:40px}.addr li+li{margin-top:14px;padding-top:14px;border-top:2px dashed var(--link)}
+.addr li::before{content:counter(a);position:absolute;left:0;font:400 27px/1.1 var(--big);color:var(--link)}.addr b{display:block;font-weight:900;line-height:1.35}
+.addr address{font-style:normal;font-weight:700;margin-top:4px;line-height:1.45}.addr [lang]{display:block;font-weight:500}.pc{white-space:nowrap}.addr p{font-size:16px;margin-top:4px}
 
 /* timetable */
 #plan{background:var(--shu);color:#fff;padding:120px 0 90px}

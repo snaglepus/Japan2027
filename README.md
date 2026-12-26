@@ -13,7 +13,7 @@ All the words are in `index.html`. Each stop is a `<section class="ch">` holding
 - **Ski guide:** the same kind of ticket on the Hakuba cards, in a `<details class="q g">`. `data-tab` sets the order of the tabs. Prices are for the 2026/27 season, per adult, checked on 25 December 2026.
 - **New Japanese characters:** the fonts in `fonts/` hold only the characters used on the page. Add a character that isn't there and it falls back to the device's own Japanese font.
 
-The repository is public. Leave out street addresses, booking references, what we paid, phone numbers, emails and surnames.
+The repository is public. Leave out street addresses (the two Kyoto check-in addresses are there on purpose), booking references, what we paid, phone numbers, emails and surnames.
 
 ## How it is made
 
