@@ -7,7 +7,7 @@ It is served by GitHub Pages at https://snaglepus.github.io/Japan2027/
 
 All the words are in `index.html`. Each stop is a `<section class="ch">` holding cards.
 
-- **Mark something as booked:** change the card's label from `seal open` to `seal booked`, and swap the character and word inside it (`未` To decide, `済` Booked, `案` Idea).
+- **Mark something as booked:** change the card's label from `seal open` to `seal booked`, and swap the character and word inside it (`未` To decide, `仮` Pencilled in, `決` Decided, `済` Booked, `案` Idea).
 - **Keep four places in step:** the card, the route list (`.legs`), the day-by-day table (`#plan`) and the to-do list (`#todo`).
 - **Side quests:** each day's quests sit at the bottom of its card, in a `<details class="q">`. One `<li data-t="…">` is one place. `data-t` is the quest: `vinyl`, `clothes`, `bars`, `food`, `cars`, `shoes`, `animals` or `drinks`. The labels are `<em class="top">`, `<em class="book">` and `<em class="shut">`. The sheet, the counts and the tag that follows the scroll all read from there. Closing days show only where they fall on the trip's dates.
 - **Ski guide:** the same kind of ticket on the Hakuba cards, in a `<details class="q g">`. `data-tab` sets the order of the tabs. Prices are for the 2026/27 season, per adult, checked on 25 December 2026.
